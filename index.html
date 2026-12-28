@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Does a Heavy Backpack Slow You Down?</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 18px 12px;
+      background-color: #f7f3e8;
+      background-image:
+        linear-gradient(to right, rgba(90, 120, 150, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(90, 120, 150, 0.16) 1px, transparent 1px);
+      background-size: 22px 22px;
+      font-family: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;
+      color: #1d1d1d;
+    }
+
+    .sheet {
+      max-width: 580px;
+      margin: 0 auto;
+      background: #fffdf7;
+      border: 2.5px solid #1d1d1d;
+      padding: 18px 20px 24px 20px;
+    }
+
+    .tape {
+      display: inline-block;
+      background: #fde68a;
+      border: 1.5px solid #1d1d1d;
+      padding: 2px 10px;
+      font-size: 12px;
+      margin-bottom: 8px;
+      transform: rotate(-1.5deg);
+    }
+
+    h1 {
+      font-size: 24px;
+      margin: 0 0 6px 0;
+      text-decoration: underline wavy #0d9488;
+    }
+
+    .intro {
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 0 0 12px 0;
+    }
+
+    .read-box {
+      border-left: 3px solid #0d9488;
+      background: #f0fdfa;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .read-box p {
+      margin: 0 0 8px 0;
+    }
+
+    .read-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .sliders {
+      border: 2px solid #1d1d1d;
+      background: #ffffff;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .s-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #0d9488;
+      cursor: pointer;
+    }
+
+    .mini {
+      border: 2px solid #1d1d1d;
+      background: #ffffff;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .mini h2 {
+      font-size: 16px;
+      margin: 0 0 6px 0;
+    }
+
+    .mini-read {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #333;
+      margin: 0 0 8px 0;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      border: 2px solid #1d1d1d;
+      background: #fffdf7;
+      margin-bottom: 8px;
+    }
+
+    .run-pad {
+      width: 100%;
+      padding: 24px 12px;
+      font-family: inherit;
+      font-size: 19px;
+      font-weight: bold;
+      border: 2.5px solid #1d1d1d;
+      background: #e5e7eb;
+      color: #1d1d1d;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .run-pad.wait {
+      background: #fde68a;
+    }
+
+    .run-pad.go {
+      background: #86efac;
+    }
+
+    .run-pad.done {
+      background: #99f6e4;
+    }
+
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+
+    button.small-btn {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 5px 10px;
+      border: 2px solid #1d1d1d;
+      background: #fde68a;
+      cursor: pointer;
+    }
+
+    button.small-btn.active {
+      background: #5eead4;
+    }
+
+    button.small-btn:active {
+      transform: translate(1px, 2px);
+    }
+
+    .say {
+      font-size: 13px;
+      background: #f0fdfa;
+      border-left: 3px solid #1d1d1d;
+      padding: 6px 8px;
+      margin-top: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin: 10px 0 12px 0;
+      background: #fff;
+    }
+
+    th, td {
+      border: 1.5px solid #1d1d1d;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #ccfbf1;
+    }
+
+    .note {
+      font-size: 12px;
+      color: #444;
+      border-top: 1px dashed #888;
+      padding-top: 8px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="tape">graph paper log #4</div>
+    <h1>does a heavy backpack slow you down?</h1>
+    <p class="intro">
+      School books, water bottle, dobok, snacks... before you know it your bag weighs half as much
+      as you do. Slide the weight below and test how fast you can dash 5 steps.
+    </p>
+
+    <div class="read-box">
+      <p><b>why posture changes:</b> when a bag pulls backward, your hips and neck lean forward to balance it. That makes quick turns and stairs feel way harder.</p>
+      <p><b>rule of thumb:</b> many physios suggest keeping a school bag around 10–15% of body weight (for a 55 kg athlete, that's roughly 5.5–8 kg max).</p>
+    </div>
+
+    <div class="sliders">
+      <div class="s-top">
+        <label for="bagSlider">backpack weight</label>
+        <b id="bagLbl">5 kg</b>
+      </div>
+      <input id="bagSlider" type="range" min="1" max="14" value="5">
+    </div>
+
+    <div class="mini">
+      <h2>1. posture &amp; strap sketch</h2>
+      <p class="mini-read">
+        switch how you wear the bag and drag the weight slider to see the lean.
+      </p>
+      <div class="btns">
+        <button id="strapBoth" class="small-btn active" type="button">both straps</button>
+        <button id="strapOne" class="small-btn" type="button">one shoulder</button>
+        <button id="strapLight" class="small-btn" type="button">drop 2 kg extras</button>
+      </div>
+      <canvas id="board" width="490" height="165"></canvas>
+      <div class="say" id="bagMsg">5 kg on both straps: light enough for a normal walk to practice.</div>
+    </div>
+
+    <div class="mini">
+      <h2>2. 5-step dash test (super simple!)</h2>
+      <p class="mini-read">
+        tap <b>START DASH</b>, wait for <b>GO! TAP 5 TIMES</b>, then tap the big box 5 times fast.
+        heavier bags add a little "drag" so you feel why sprinting with a brick pack sucks.
+      </p>
+      <button id="runBtn" class="run-pad" type="button">START DASH</button>
+      <div class="btns">
+        <button id="resetRun" class="small-btn" type="button">reset best</button>
+      </div>
+      <div class="say" id="runMsg">last: -- s | best: -- s</div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>bag setup</th>
+          <th>shoulders &amp; back</th>
+          <th>walking to training</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>light (1–5 kg)</td>
+          <td>even, relaxed</td>
+          <td>easy pace, no rush</td>
+        </tr>
+        <tr>
+          <td>medium (6–9 kg)</td>
+          <td>mild pull on traps</td>
+          <td>okay on flat roads, tiring on stairs</td>
+        </tr>
+        <tr>
+          <td>heavy (10–14 kg)</td>
+          <td>hunched, sore neck</td>
+          <td>slow start, bad balance</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      notebook note: pack heavy books closest to your back, and leave non-urgent stuff in your locker
+      when you can.
+    </div>
+  </div>
+
+  <script>
+    const c = document.getElementById("board");
+    const ctx = c.getContext("2d");
+    const bagSlider = document.getElementById("bagSlider");
+    const bagLbl = document.getElementById("bagLbl");
+    const bagMsg = document.getElementById("bagMsg");
+
+    const strapBoth = document.getElementById("strapBoth");
+    const strapOne = document.getElementById("strapOne");
+    const strapLight = document.getElementById("strapLight");
+
+    const runBtn = document.getElementById("runBtn");
+    const runMsg = document.getElementById("runMsg");
+    const resetRun = document.getElementById("resetRun");
+
+    let kg = 5;
+    let strapMode = "both"; // both | one
+
+    function updateBagText() {
+      bagLbl.textContent = kg + " kg";
+      let note = "";
+      if (strapMode === "one" && kg >= 6) {
+        note = kg + " kg on ONE shoulder: crooked spine alert! Switch to both straps.";
+      } else if (kg <= 5) {
+        note = kg + " kg: pretty manageable for daily walking.";
+      } else if (kg <= 9) {
+        note = kg + " kg: getting noticeable — watch your shoulders on stairs.";
+      } else {
+        note = kg + " kg: way too heavy! Slows your steps and tires your neck fast.";
+      }
+      bagMsg.textContent = note;
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      // ground line
+      ctx.strokeStyle = "#1d1d1d";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(20, 142);
+      ctx.lineTo(470, 142);
+      ctx.stroke();
+
+      // lean angle based on weight & strap
+      let lean = (kg - 4) * 0.025;
+      if (strapMode === "one") lean += 0.14;
+      lean = Math.max(-0.05, Math.min(0.45, lean));
+
+      // walker
+      let x = 220;
+      let y = 112;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(lean);
+
+      // legs
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(-16, 30);
+      ctx.moveTo(0, 0);
+      ctx.lineTo(18, 30);
+      ctx.stroke();
+
+      // torso
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, -48);
+      ctx.stroke();
+
+      // head
+      ctx.beginPath();
+      ctx.arc(0, -64, 14, 0, Math.PI * 2);
+      ctx.fillStyle = "#fff";
+      ctx.fill();
+      ctx.stroke();
+
+      // backpack box
+      let packSize = 18 + kg * 1.9;
+      ctx.fillStyle = kg >= 10 ? "#fca5a5" : kg >= 6 ? "#fde68a" : "#99f6e4";
+      ctx.fillRect(-16 - packSize, -52, packSize, packSize * 1.15);
+      ctx.strokeRect(-16 - packSize, -52, packSize, packSize * 1.15);
+
+      ctx.restore();
+
+      // labels on the right
+      ctx.fillStyle = "#1d1d1d";
+      ctx.font = "13px 'Comic Sans MS', cursive";
+      let speedLabel = kg <= 5 ? "fast" : kg <= 9 ? "medium" : "sluggish";
+      ctx.fillText("load: " + kg + " kg", 320, 48);
+      ctx.fillText("straps: " + strapMode, 320, 72);
+      ctx.fillText("pace: " + speedLabel, 320, 96);
+    }
+
+    bagSlider.addEventListener("input", function () {
+      kg = Number(bagSlider.value);
+      updateBagText();
+      draw();
+    });
+
+    strapBoth.addEventListener("click", function () {
+      strapMode = "both";
+      strapBoth.classList.add("active");
+      strapOne.classList.remove("active");
+      updateBagText();
+      draw();
+    });
+
+    strapOne.addEventListener("click", function () {
+      strapMode = "one";
+      strapOne.classList.add("active");
+      strapBoth.classList.remove("active");
+      updateBagText();
+      draw();
+    });
+
+    strapLight.addEventListener("click", function () {
+      kg = Math.max(1, kg - 2);
+      bagSlider.value = kg;
+      updateBagText();
+      draw();
+    });
+
+    updateBagText();
+    draw();
+
+    // 5-step dash mini game
+    let phase = "idle"; // idle, wait, go
+    let waitTimer = null;
+    let startMs = 0;
+    let taps = 0;
+    let bestSec = null;
+
+    runBtn.addEventListener("click", function () {
+      if (phase === "idle") {
+        phase = "wait";
+        taps = 0;
+        runBtn.className = "run-pad wait";
+        runBtn.textContent = "GET READY...";
+        let delay = 900 + Math.floor(Math.random() * 1400);
+        waitTimer = setTimeout(function () {
+          phase = "go";
+          startMs = Date.now();
+          runBtn.className = "run-pad go";
+          runBtn.textContent = "GO! TAP 5x (0/5)";
+        }, delay);
+      } else if (phase === "wait") {
+        clearTimeout(waitTimer);
+        phase = "idle";
+        runBtn.className = "run-pad";
+        runBtn.textContent = "TOO SOON! START DASH";
+      } else if (phase === "go") {
+        taps++;
+        runBtn.textContent = "GO! TAP 5x (" + taps + "/5)";
+        if (taps >= 5) {
+          let rawSec = (Date.now() - startMs) / 1000;
+          let drag = (kg - 1) * 0.08 + (strapMode === "one" ? 0.35 : 0);
+          let totalSec = Number((rawSec + drag).toFixed(2));
+          phase = "idle";
+          if (bestSec === null || totalSec < bestSec) bestSec = totalSec;
+
+          runBtn.className = "run-pad done";
+          runBtn.textContent = totalSec + " s — RUN AGAIN";
+          runMsg.textContent = "last: " + totalSec + " s (raw " + rawSec.toFixed(2) + " s + " + drag.toFixed(2) + " s bag drag) | best: " + bestSec + " s";
+        }
+      }
+    });
+
+    resetRun.addEventListener("click", function () {
+      bestSec = null;
+      runMsg.textContent = "last: -- s | best: -- s";
+    });
+  </script>
+</body>
+</html>
